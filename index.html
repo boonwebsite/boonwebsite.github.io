@@ -167,14 +167,31 @@ We’re focused on building one of the great games companies of the future, a co
 	            </script>
 	            <div class="full_width" style='background-color:#ffffff'>
 	              <div class="full_width_inner">
-	                <div id="boon" class="vc_row wpb_row section vc_row-fluid grid_section video_section" style='background-color:#ffffff;background-image:url(wp-content/uploads/2017/09/BeaverStatic.html); border-bottom: 1px solid #ffffff; padding-top:0px; padding-bottom:0px; text-align:left;'>
-	                  <div class="mobile-video-image" style="background-image: url(wp-content/uploads/2017/09/BeaverStatic.html)"></div>
-	                  <div class="video-overlay"></div>
-	                  <div class="video-wrap">
-	                    <video class="video" width="1920" height="800" poster="wp-content/uploads/2017/09/BeaverStatic.html" controls="true" preload="auto" loop autoplay muted playsinline>
-	                      <source type="video/mp4" src="wp-content/uploads/2017/09/Beaver.mp4">
-	                    </video>
+	                <div id="boon" class="vc_row wpb_row section vc_row-fluid grid_section video_section" style='background-color:#ffffff;background-image:url(wp-content/uploads/2017/09/beaver-hero.jpg); border-bottom: 1px solid #ffffff; padding-top:0px; padding-bottom:0px; text-align:left;'>
+	                  <!-- Not named video-wrap/mobile-video-image: the theme script deletes those videos on phones and tablets. -->
+	                  <style>
+	                    .hero-loop{position:absolute;top:0;left:0;width:100%;height:100%;z-index:10;overflow:hidden;pointer-events:none}
+	                    .hero-loop video{display:block;width:100%;height:100%;object-fit:cover}
+	                    .hero-loop video::-webkit-media-controls{display:none!important}
+	                  </style>
+	                  <div class="hero-loop">
+	                    <video id="hero-video" poster="wp-content/uploads/2017/09/beaver-hero.jpg" src="wp-content/uploads/2017/09/beaver-hero.mp4" preload="auto" loop autoplay muted playsinline webkit-playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
 	                  </div>
+	                  <script>
+	                    (function () {
+	                      var v = document.getElementById('hero-video');
+	                      v.muted = v.defaultMuted = true; // phones only autoplay muted video
+	                      function go() {
+	                        if (!v.paused || document.hidden) return;
+	                        var p = v.play();
+	                        if (p && p.catch) p.catch(function () {}); // blocked: retried on the next event below
+	                      }
+	                      ['loadeddata', 'canplay'].forEach(function (e) { v.addEventListener(e, go); });
+	                      ['load', 'pageshow', 'touchstart', 'touchend', 'click', 'scroll'].forEach(function (e) { window.addEventListener(e, go, { passive: true }); });
+	                      document.addEventListener('visibilitychange', go);
+	                      go();
+	                    })();
+	                  </script>
 	                  <div class=" section_inner clearfix">
 	                    <div class='section_inner_margin clearfix'>
 	                      <div class="wpb_column vc_column_container vc_col-sm-12">
